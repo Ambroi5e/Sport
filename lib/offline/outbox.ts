@@ -36,6 +36,7 @@ let rejected: Record<string, string> = {};
 let notice: Notice | null = null;
 let state: OutboxState = EMPTY;
 let flushing: Promise<void> | null = null;
+let again = false;
 let failures = 0;
 let retryTimer: ReturnType<typeof setTimeout> | null = null;
 let started = false;
@@ -162,10 +163,25 @@ async function drain() {
   }
 }
 
-/** Envoie les opérations en attente, une par une et dans l'ordre. Un seul envoi à la fois. */
+/**
+ * Envoie les opérations en attente, une par une et dans l'ordre. Un seul envoi à la
+ * fois. Un appel pendant un envoi en relance un autre juste après : sans cela, une
+ * saisie mise en file après la fin de la boucle mais avant que `flushing` ne soit
+ * remis à zéro (microtâche suivante) attendait le prochain retour dans l'app.
+ */
 export function flush(): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();
-  if (!flushing) flushing = drain().finally(() => (flushing = null));
+  if (flushing) {
+    again = true;
+    return flushing;
+  }
+  flushing = drain().finally(() => {
+    flushing = null;
+    if (again) {
+      again = false;
+      void flush();
+    }
+  });
   return flushing;
 }
 

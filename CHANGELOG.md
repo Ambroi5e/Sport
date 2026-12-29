@@ -4,6 +4,12 @@ Format : une entrée par version (semver), du plus récent au plus ancien. Les m
 
 ## [Non publié]
 
+### v1.0 (2/3) : parcours connectés
+
+- Sept tests de bout en bout avec de vrais comptes sur la stack Supabase locale (Docker) : inscription sur invitation avec le code reçu par e-mail, invitation à usage unique, première séance, repas, export, cloisonnement entre deux comptes, suppression du compte. Nouveau job CI « Parcours connectés (Supabase local) ».
+- Correctif : une série validée juste après l'ouverture d'une séance part tout de suite, au lieu d'attendre la série suivante ou un rechargement.
+- `supabase/config.jsonc` : configuration de la stack locale (même modèle d'e-mail qu'en production). Aucune migration, aucune dépendance ajoutée (le CLI Supabase n'est installé qu'en CI).
+
 ### v0.12.1 : importer ses séances Strong et Hevy
 
 - « Historique » > « Importer » : choisis l'export CSV de Strong ou de Hevy. Fonte retrouve tes séances, tes séries, tes charges et tes échauffements ; records, courbes de progrès et charges préremplies repartent de ton vrai historique.

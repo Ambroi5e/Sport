@@ -4,6 +4,14 @@ Format : une entrée par version (semver), du plus récent au plus ancien. Les m
 
 ## [Non publié]
 
+### v1.0 (3/3) : prête pour la production
+
+- Page « Conditions d'utilisation » (`/conditions`), courtes et en clair, liée depuis la connexion et Réglages > Données et confidentialité.
+- Favicon servi (il répondait 404) ; liste de définitions du poids corrigée pour les lecteurs d'écran ; directive obsolète retirée de `Permissions-Policy`.
+- Nouveau test : aucun lien cassé sur les 146 pages d'un compte neuf.
+- Checklist de production (`audit/checklist-web.md`) reprise ligne par ligne : Lighthouse mobile 97 à 100 en performance, 100 en accessibilité sur les 3 styles et les 2 thèmes ; `get_advisors` relancé.
+- Aucune migration, aucune dépendance ajoutée.
+
 ### v1.0 (2/3) : parcours connectés
 
 - Sept tests de bout en bout avec de vrais comptes sur la stack Supabase locale (Docker) : inscription sur invitation avec le code reçu par e-mail, invitation à usage unique, première séance, repas, export, cloisonnement entre deux comptes, suppression du compte. Nouveau job CI « Parcours connectés (Supabase local) ».

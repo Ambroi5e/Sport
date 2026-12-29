@@ -1,27 +1,28 @@
 # Checklist web de production
 
-À cocher avant chaque mise en ligne. Un point sauté est justifié sur sa ligne.
+À cocher avant chaque mise en ligne. Un point sauté est justifié sur sa ligne. Dernière vérification : 29 décembre 2026 (v1.0).
 
 | Point | État | Remarque |
 | --- | --- | --- |
-| Page Confidentialité (RGPD) | à faire | v0.7 |
-| Conditions d'utilisation | à faire | v0.7, courtes |
-| Aucune API ni secret dans le front | à faire | gitleaks en CI, `service_role` côté serveur seulement |
-| HTTPS forcé + HSTS | à faire | Vercel + en-tête HSTS |
-| Bandeau cookies | non nécessaire | seulement des cookies de session, statistiques sans cookie |
-| Meta title et description | à faire | |
-| Image de partage (OG) | à faire | page d'accueil publique seulement |
-| Favicon et icônes PWA | à faire | v0.1 |
-| sitemap.xml et robots.txt | à faire | seules l'accueil public et Confidentialité sont indexables, le reste en `noindex` |
-| Textes alternatifs des images | à faire | |
-| Compression des images | à faire | photos de progrès compressées en WebP sur le téléphone (v0.5) |
-| Vitesse de chargement | à faire | Lighthouse mobile ≥ 90 |
-| Contraste AA | à faire | tokens vérifiés dans `docs/DESIGN.md` |
-| Responsive 375 à 1440 px | vérifié en CI | `e2e/apercu.spec.ts` : aucun défilement horizontal sur les 90 écrans de l'aperçu, à 375 et 1440 px |
-| Page 404 personnalisée | à faire | v0.1 |
-| Liens cassés | à faire | |
-| Validation des formulaires | à faire | zod côté serveur, messages au flou |
-| Anti-spam | à faire | inscription sur invitation + limites de débit |
-| Statistiques respectueuses | à décider | Vercel Web Analytics (sans cookie) ou rien |
-| Un seul CTA principal par écran | à faire | |
-| Google Search Console | optionnel | app privée sur invitation, peu d'intérêt |
+| Page Confidentialité (RGPD) | fait | `/confidentialite`, publique, liée depuis la connexion et Réglages |
+| Conditions d'utilisation | fait | `/conditions`, courtes, publique, liée depuis la connexion et Réglages |
+| Aucune API ni secret dans le front | fait | gitleaks en CI ; `service_role` jamais utilisée par l'app, seule la clé publishable part au navigateur |
+| HTTPS forcé + HSTS | fait | Vercel force HTTPS ; en-tête `Strict-Transport-Security` dans `next.config.ts` |
+| Bandeau cookies | non nécessaire | seulement des cookies de session et de préférence (style, thème), aucune statistique |
+| Meta title et description | fait | `app/layout.tsx`, gabarit `%s · Fonte` |
+| Image de partage (OG) | non nécessaire | aucune page publique à partager : app privée, robots tout en `disallow` |
+| Favicon et icônes PWA | fait | `app/favicon.ico`, `app/icon.svg`, icônes du manifeste |
+| sitemap.xml et robots.txt | fait | `app/robots.ts` interdit tout ; pas de sitemap, rien n'est à indexer |
+| Textes alternatifs des images | fait | aucune `<img>` sans `alt` ; les icônes décoratives sont `aria-hidden` |
+| Compression des images | fait | photos de progrès compressées en WebP sur le téléphone (v0.5) |
+| Vitesse de chargement | fait | Lighthouse mobile, build de production : performance 97 à 100 sur les 5 onglets et la connexion |
+| Contraste AA | fait | Lighthouse accessibilité 100 sur 4 écrans × 3 styles × 2 thèmes, aucun échec de contraste |
+| Responsive 375 à 1440 px | vérifié en CI | `e2e/apercu.spec.ts` : aucun défilement horizontal sur tous les écrans de l'aperçu |
+| Page 404 personnalisée | fait | `app/not-found.tsx` ; la séance d'un autre compte répond aussi 404 (test connecté) |
+| Liens cassés | vérifié en CI | `e2e-connecte/liens.spec.ts` parcourt 146 pages d'un compte neuf, 0 lien cassé |
+| Validation des formulaires | fait | zod côté serveur sur chaque Server Action |
+| Anti-spam | fait | inscription sur invitation à usage unique + limites de débit Supabase Auth |
+| Statistiques respectueuses | non retenu | rien en v1.0 ; Vercel Web Analytics (sans cookie) possible si Ambroise le veut |
+| Un seul CTA principal par écran | fait | vérifié sur les captures à 375 et 1440 px |
+| Google Search Console | non nécessaire | app privée sur invitation |
+| get_advisors Supabase | fait | sécurité et performance relancés le 29/12/2026, voir `docs/plans/v1.0.md` |

@@ -65,9 +65,11 @@ test("première séance : une série validée, puis terminée", async () => {
   await page.getByRole("button", { name: "Terminer la séance" }).click();
   const confirm = page.getByRole("button", { name: /Terminer/ }).last();
   if (await confirm.isVisible()) await confirm.click();
+  await expect
+    .poll(async () => (await sql("select 1 from public.workouts w join auth.users u on u.id = w.user_id where u.email = $1 and w.ended_at is not null", [alice])).length)
+    .toBe(1);
   await page.goto("/entrainement/historique");
   await expect(page.getByRole("link", { name: /Séance libre/ })).toBeVisible();
-  expect(await sql("select 1 from public.workouts w join auth.users u on u.id = w.user_id where u.email = $1 and w.ended_at is not null", [alice])).toHaveLength(1);
 });
 
 test("un repas noté apparaît dans le journal du jour", async () => {

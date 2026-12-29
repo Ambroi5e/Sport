@@ -65,6 +65,32 @@ jobs:
       - name: Tous les écrans de l'aperçu, à 375 et 1440 px
         run: npm run test:e2e
 
+  parcours:
+    name: Parcours connectés (Supabase local)
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      SUPABASE_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Stack Supabase locale (Docker), toutes les migrations
+        run: supabase start -x studio,imgproxy,vector,logflare,postgres-meta,supavisor
+      - name: Adresses et clé publique de la stack locale
+        run: |
+          supabase status -o env > /tmp/supabase.env
+          grep -E '^(API_URL|PUBLISHABLE_KEY|DB_URL|MAILPIT_URL)=' /tmp/supabase.env | sed -E 's/^API_URL=/E2E_SUPABASE_URL=/; s/^PUBLISHABLE_KEY=/E2E_SUPABASE_PUBLISHABLE_KEY=/; s/^DB_URL=/E2E_DB_URL=/; s/^MAILPIT_URL=/E2E_MAILPIT_URL=/' | tr -d '"' >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Inscription, séance, repas, export, cloisonnement, suppression
+        run: npm run test:e2e:connecte
+
   secrets:
     name: Scan des secrets
     runs-on: ubuntu-latest

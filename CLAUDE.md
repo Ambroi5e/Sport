@@ -42,6 +42,7 @@ npm run lint         # oxlint
 npm run typecheck    # tsc --noEmit
 npm test             # Vitest (moteur + RLS si DATABASE_URL_TEST est défini)
 npm run test:e2e     # Playwright, --trace off : tous les écrans de /apercu à 375 et 1440 px
+npm run test:e2e:connecte  # parcours avec de vrais comptes, sur `supabase start` (Docker) : variables E2E_* tirées de `supabase status -o env`
 npm run build
 ```
 

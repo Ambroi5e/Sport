@@ -46,11 +46,11 @@ export function WeightTrend({
           <span className="ml-1 font-sans text-sm font-semibold text-muted">{unit}</span>
         </dd>
         {rate === null ? (
-          <p className="mt-1 text-[12px] text-muted">Il faut 4 pesées sur au moins 7 jours.</p>
+          <dd className="mt-1 text-[12px] text-muted">Il faut 4 pesées sur au moins 7 jours.</dd>
         ) : status && target ? (
-          <p className={cn("mt-1 text-[12px] font-medium", statusColor)}>
+          <dd className={cn("mt-1 text-[12px] font-medium", statusColor)}>
             {STATUS_TEXT[status]} ({fmt(target.min, 2)} à {fmt(target.max, 2)})
-          </p>
+          </dd>
         ) : null}
       </div>
     </dl>

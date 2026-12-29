@@ -12,7 +12,7 @@ const securityHeaders = [
   {
     key: "Permissions-Policy",
     // Caméra pour Fonte seule : scanner un code-barres (v0.6.2).
-    value: "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+    value: "camera=(self), microphone=(), geolocation=(), payment=(), usb=()",
   },
 ];
 

@@ -1,4 +1,4 @@
-import { CaretRightIcon, DownloadSimpleIcon, ShieldCheckIcon, TrashIcon } from "@phosphor-icons/react/ssr";
+import { CaretRightIcon, DownloadSimpleIcon, FileTextIcon, ShieldCheckIcon, TrashIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/components/ui/cn";
@@ -28,6 +28,7 @@ export function DataPrivacyCard() {
       <div className="grid divide-y divide-line">
         <LinkRow href="/reglages/donnees" icon={<DownloadSimpleIcon size={18} weight="bold" />} label="Mes données" detail="Tout récupérer : JSON, CSV et photos" />
         <LinkRow href="/confidentialite" icon={<ShieldCheckIcon size={18} weight="bold" />} label="Confidentialité" detail="Ce que Fonte garde et qui peut le lire" />
+        <LinkRow href="/conditions" icon={<FileTextIcon size={18} weight="bold" />} label="Conditions d'utilisation" detail="Courtes, en clair" />
         <LinkRow href="/reglages/supprimer" icon={<TrashIcon size={18} weight="bold" />} label="Supprimer mon compte" detail="Toutes tes données et tes photos" danger />
       </div>
     </section>

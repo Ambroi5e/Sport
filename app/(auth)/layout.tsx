@@ -10,9 +10,14 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <span className="font-title text-[34px] uppercase">Fonte</span>
       </div>
       {children}
-      <Link href="/confidentialite" className="inline-flex min-h-11 items-center justify-self-start text-[14px] text-muted underline-offset-4 hover:text-text hover:underline">
-        Confidentialité : ce que Fonte garde et qui peut le lire
-      </Link>
+      <nav aria-label="Informations" className="grid justify-items-start">
+        <Link href="/confidentialite" className="inline-flex min-h-11 items-center text-[14px] text-muted underline-offset-4 hover:text-text hover:underline">
+          Confidentialité : ce que Fonte garde et qui peut le lire
+        </Link>
+        <Link href="/conditions" className="inline-flex min-h-11 items-center text-[14px] text-muted underline-offset-4 hover:text-text hover:underline">
+          Conditions d&apos;utilisation
+        </Link>
+      </nav>
     </main>
   );
 }
